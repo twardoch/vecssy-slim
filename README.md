@@ -47,17 +47,17 @@ Run `vecssy-slim --help` for the full, Fire-generated usage.
 
 ### Options
 
-| Flag | Default | Meaning |
-| --- | --- | --- |
-| `--url` | – | A single URL to analyze. |
-| `--list_urls` | – | Path to a file with one URL per line (`#` comments allowed). |
-| `--json_report` | – | Write the full JSON report here. With `--list_urls` and no value, defaults to the list file with a `.json` extension. |
-| `--md_report` | – | Write a Markdown report here. With `--list_urls` and no value, defaults to the list file with a `.md` extension. |
-| `--timeout` | `30.0` | Per-page navigation timeout, seconds. |
-| `--wait_until` | `networkidle` | Playwright load state: `load`, `domcontentloaded`, or `networkidle`. |
-| `--headless` | `True` | Run Chromium headless; `--noheadless` to watch it. |
-| `--top` | `15` | Families shown in the terminal summary. |
-| `--verbose` | `False` | Debug logging. |
+| Flag            | Default       | Meaning                                                                                                               |
+| --------------- | ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `--url`         | –             | A single URL to analyze.                                                                                              |
+| `--list_urls`   | –             | Path to a file with one URL per line (`#` comments allowed).                                                          |
+| `--json_report` | –             | Write the full JSON report here. With `--list_urls` and no value, defaults to the list file with a `.json` extension. |
+| `--md_report`   | –             | Write a Markdown report here. With `--list_urls` and no value, defaults to the list file with a `.md` extension.      |
+| `--timeout`     | `30.0`        | Per-page navigation timeout, seconds.                                                                                 |
+| `--wait_until`  | `networkidle` | Playwright load state: `load`, `domcontentloaded`, or `networkidle`.                                                  |
+| `--headless`    | `True`        | Run Chromium headless; `--noheadless` to watch it.                                                                    |
+| `--top`         | `15`          | Families shown in the terminal summary.                                                                               |
+| `--verbose`     | `False`       | Debug logging.                                                                                                        |
 
 You can provide `--url` and `--list_urls` together; URLs are de-duplicated in order.
 
@@ -66,8 +66,8 @@ You can provide `--url` and `--list_urls` together; URLs are de-duplicated in or
 Both reports have three parts, all sorted by coverage descending:
 
 1. **Per-URL styles** — for each URL, every rendered style (family / weight / style / stretch) ranked by coverage.
-2. **Aggregate styles** — the same styles summed across all URLs.
-3. **Aggregate families** — those styles rolled up per family, across all URLs.
+1. **Aggregate styles** — the same styles summed across all URLs.
+1. **Aggregate families** — those styles rolled up per family, across all URLs.
 
 `font-style` is reported compactly as `n` (normal) or `i` (italic).
 
@@ -108,10 +108,10 @@ URLs that fail to load are captured (not fatal): the run continues and the faile
 ## How it works
 
 1. **Crawl** each URL in a headless Chromium page (Playwright).
-2. **Walk the DOM** — including iframes and shadow roots — for non-empty text nodes.
-3. For each text node, call CDP `CSS.getPlatformFontsForNode` for the **resolved** family and glyph count, and `CSS.getComputedStyleForNode` on its parent for **size / weight / style / stretch**.
-4. **Aggregate** into coverage = `glyphs × size`, grouped per style and per family, sorted descending.
-5. **Report** as JSON and/or Markdown, plus a terminal summary.
+1. **Walk the DOM** — including iframes and shadow roots — for non-empty text nodes.
+1. For each text node, call CDP `CSS.getPlatformFontsForNode` for the **resolved** family and glyph count, and `CSS.getComputedStyleForNode` on its parent for **size / weight / style / stretch**.
+1. **Aggregate** into coverage = `glyphs × size`, grouped per style and per family, sorted descending.
+1. **Report** as JSON and/or Markdown, plus a terminal summary.
 
 This catches fonts loaded dynamically (Adobe Fonts, async Google Fonts) that static CSS parsers miss, because it reads what the browser drew rather than what the stylesheet declared.
 

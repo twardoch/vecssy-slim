@@ -30,10 +30,10 @@ vecssy-slim --list_urls urls.txt --md_report site-fonts.md
 `vecssy-slim` uses Playwright + Chrome DevTools Protocol to:
 
 1. Load each URL in a headless Chromium page.
-2. Walk the full DOM (including iframes and shadow roots).
-3. Call `CSS.getPlatformFontsForNode` for the resolved family and glyph count per text node.
-4. Call `CSS.getComputedStyleForNode` on parent elements for `font-size`, `weight`, `style`, and `stretch`.
-5. Compute **coverage** = glyphs × font-size (px), then aggregate and rank.
+1. Walk the full DOM (including iframes and shadow roots).
+1. Call `CSS.getPlatformFontsForNode` for the resolved family and glyph count per text node.
+1. Call `CSS.getComputedStyleForNode` on parent elements for `font-size`, `weight`, `style`, and `stretch`.
+1. Compute **coverage** = glyphs × font-size (px), then aggregate and rank.
 
 ## Coverage metric
 
@@ -45,17 +45,17 @@ A font used once in a `72px` headline outranks one buried in a `10px` footnote r
 
 ## CLI options
 
-| Flag | Default | Meaning |
-|---|---|---|
-| `--url` | – | A single URL to analyze. |
-| `--list_urls` | – | Path to a file with one URL per line (`#` comments allowed). |
-| `--json_report` | – | Write the full JSON report here. |
-| `--md_report` | – | Write a Markdown report here. |
-| `--timeout` | `30.0` | Per-page navigation timeout, seconds. |
-| `--wait_until` | `networkidle` | Playwright load state: `load`, `domcontentloaded`, or `networkidle`. |
-| `--headless` | `True` | Run Chromium headless; `--noheadless` to watch. |
-| `--top` | `15` | Families shown in the terminal summary. |
-| `--verbose` | `False` | Debug logging. |
+| Flag            | Default       | Meaning                                                              |
+| --------------- | ------------- | -------------------------------------------------------------------- |
+| `--url`         | –             | A single URL to analyze.                                             |
+| `--list_urls`   | –             | Path to a file with one URL per line (`#` comments allowed).         |
+| `--json_report` | –             | Write the full JSON report here.                                     |
+| `--md_report`   | –             | Write a Markdown report here.                                        |
+| `--timeout`     | `30.0`        | Per-page navigation timeout, seconds.                                |
+| `--wait_until`  | `networkidle` | Playwright load state: `load`, `domcontentloaded`, or `networkidle`. |
+| `--headless`    | `True`        | Run Chromium headless; `--noheadless` to watch.                      |
+| `--top`         | `15`          | Families shown in the terminal summary.                              |
+| `--verbose`     | `False`       | Debug logging.                                                       |
 
 ## Output shape
 

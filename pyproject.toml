@@ -12,10 +12,10 @@ license = "MIT"
 authors = [{ name = "Adam Twardoch" }]
 keywords = ["fonts", "css", "font-face", "playwright", "audit", "webperf"]
 dependencies = [
-    "fire>=0.7.1",
-    "playwright>=1.60.0",
-    "loguru>=0.7",
-    "rich>=15.0.0", 
+  "fire>=0.7.1",
+  "playwright>=1.60.0",
+  "loguru>=0.7",
+  "rich>=15.0.0",
 ]
 
 [project.scripts]

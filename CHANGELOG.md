@@ -5,6 +5,7 @@ All notable changes to `vecssy-slim` are documented here.
 ## [Unreleased]
 
 ### Added
+
 - Ruff and mypy configuration in `pyproject.toml` for linting, formatting, and type checking.
 - GitHub Actions CI workflow (`.github/workflows/ci.yml`) testing Python 3.10–3.12 with ruff, mypy, and pytest.
 - Jekyll docs site (`docs/`) with install guide, CLI reference, output schema, and coverage metric explanation.
@@ -12,6 +13,7 @@ All notable changes to `vecssy-slim` are documented here.
 ## [1.0.0] — 2026-01-01
 
 ### Added
+
 - Initial release.
 - Playwright + CDP crawler: walks the full DOM (iframes, shadow roots) and collects resolved font family, glyph count, size, weight, style, and stretch per text node.
 - Coverage metric: `glyphs × font-size (px)` aggregated per `(family, weight, style, stretch)` style group and rolled up per family.
